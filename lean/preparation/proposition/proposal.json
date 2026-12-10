@@ -1,0 +1,153 @@
+{
+  "clauses": [
+    {
+      "excerpt": "All polynomial equalities are in $\\mathbb{F}_2[X]$.",
+      "id": "formal-polynomial-ring",
+      "lean_fragment": "abbrev KlostermeyerF2 := ZMod 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Call $p$ self-conjugate if $p(X+1)=p(X)$ as formal polynomials.",
+      "id": "self-conjugacy",
+      "lean_fragment": "p.comp (X + 1) = p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every exponent with nonzero coefficient is even.",
+      "id": "even-supported-exponents",
+      "lean_fragment": "| .exponents => ∀ n ∈ p.support, Even n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The natural degree of $p$ is even.",
+      "id": "even-natural-degree",
+      "lean_fragment": "| .degree => Even p.natDegree",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The number of nonzero coefficients is even.",
+      "id": "even-support-size",
+      "lean_fragment": "| .support => Even p.support.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$[X^0]p=0$.",
+      "id": "zero-constant-coefficient",
+      "lean_fragment": "| .zeroConstant => p.coeff 0 = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$X\\mid p$.",
+      "id": "divisibility-by-x",
+      "lean_fragment": "| .divisibleByX => (X : KlostermeyerF2[X]) ∣ p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$p(-X)=p(X)$.",
+      "id": "reflection",
+      "lean_fragment": "| .reflection => p.comp (-X) = p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$p(X)=\\sum_{i=1}^{m}X^{2^{k_i}},$$",
+      "id": "displayed-sparse-sum",
+      "lean_fragment": "def KlostermeyerDisplayedRepresentation (p : KlostermeyerF2[X]) : Prop :=\n  ∃ (m : ℕ) (k : Fin m → ℕ),\n    p = ∑ i : Fin m, (X : KlostermeyerF2[X]) ^ (2 ^ k i) ∧ KlostermeyerSourceParity p m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where $m$ is odd when $[X^0]p\\ne 0$ and even when $[X^0]p=0$.",
+      "id": "constant-coefficient-parity",
+      "lean_fragment": "(p.coeff 0 ≠ 0 → Odd m) ∧ (p.coeff 0 = 0 → Even m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The indices $m$ and $k_i$ are natural numbers, including zero, and the $k_i$ may repeat. The empty sum is allowed.",
+      "id": "indices-and-empty-sum",
+      "lean_fragment": "∃ (m : ℕ) (k : Fin m → ℕ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$p(X+1)=p(X)$ if and only if there exist $c\\in\\mathbb{F}_2$ and $m,k_1,\\ldots,k_m$ with $p(X)=c+\\sum_{i=1}^{m}X^{2^{k_i}}$ and the same parity of $m$.",
+      "id": "optional-additive-coefficient",
+      "lean_fragment": "def KlostermeyerConstantRepresentation (p : KlostermeyerF2[X]) : Prop :=\n  ∃ (c : KlostermeyerF2) (m : ℕ) (k : Fin m → ℕ),\n    p = C c + ∑ i : Fin m, (X : KlostermeyerF2[X]) ^ (2 ^ k i) ∧\n      KlostermeyerSourceParity p m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For that fixed domain condition, ask whether at least one of the following full equivalences holds for every $p$ satisfying $D(p)$:",
+      "id": "two-domain-restricted-equivalences",
+      "lean_fragment": "def KlostermeyerPublishedIff (e : KlostermeyerEvenReading) : Prop :=\n  ∀ p : KlostermeyerF2[X], KlostermeyerDomain e p →\n    (p.comp (X + 1) = p ↔ KlostermeyerDisplayedRepresentation p)\n\ndef KlostermeyerOptionalConstantIff (e : KlostermeyerEvenReading) : Prop :=\n  ∀ p : KlostermeyerF2[X], KlostermeyerDomain e p →\n    (p.comp (X + 1) = p ↔ KlostermeyerConstantRepresentation p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is there a choice of the domain condition for which either complete equivalence is true?",
+      "id": "existential-choice-of-complete-iff",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ e : KlostermeyerEvenReading, KlostermeyerPublishedIff e ∨ KlostermeyerOptionalConstantIff e",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-13f0bd55bffc311443b3da90ed9fc324cdd0016f",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target records six stated readings of evenness and asks whether one fixed reading gives a full equivalence for all eligible polynomials, using either the published sum or a variant with an additive coefficient.",
+      "credit": "William F. Klostermeyer posed Conjecture 2 in arXiv:2610.31475v1, Section 2, page 4. The fixed TrureTuring declaration result supplies the subsequent refutation of the specified Lean target.",
+      "motivation": "The Fibonacci-polynomial argument preceding Conjecture 2 uses translation by one over GF(2). The conjecture asks whether a sparse power-of-two representation characterizes formal translation invariance for even polynomials.",
+      "statement": "Let $p\\in\\mathbb{F}_2[X]$. Call $p$ self-conjugate if $p(X+1)=p(X)$ as formal polynomials. Conjecture 2 asserts that, for an even polynomial $p$, self-conjugacy is equivalent to an expression\n$$p(X)=\\sum_{i=1}^{m}X^{2^{k_i}},$$\nwhere $m$ is odd when $[X^0]p\\ne 0$ and even when $[X^0]p=0$.\n\nThe source leaves “even polynomial” undefined and its prose mentions a constant term absent from the displayed expression. To formalize the conjecture across these readings, fix one of the following six domain conditions $D(p)$:\n\n- Every exponent with nonzero coefficient is even.\n- The natural degree of $p$ is even.\n- The number of nonzero coefficients is even.\n- $[X^0]p=0$.\n- $X\\mid p$.\n- $p(-X)=p(X)$.\n\nFor that fixed domain condition, ask whether at least one of the following full equivalences holds for every $p$ satisfying $D(p)$:\n\n- $p(X+1)=p(X)$ if and only if there exist $m,k_1,\\ldots,k_m$ with the displayed representation and the stated parity of $m$.\n- $p(X+1)=p(X)$ if and only if there exist $c\\in\\mathbb{F}_2$ and $m,k_1,\\ldots,k_m$ with $p(X)=c+\\sum_{i=1}^{m}X^{2^{k_i}}$ and the same parity of $m$.\n\nIs there a choice of the domain condition for which either complete equivalence is true?",
+      "title": "Klostermeyer's Conjecture 2 on self-conjugate even polynomials"
+    },
+    "zh": {
+      "contribution": "Lean 目标列出“偶多项式”的六种读法，询问能否固定一种读法，再选用原文和式或加入常数项的版本，使同一个双向等价对所有满足该条件的多项式成立。",
+      "credit": "William F. Klostermeyer 在 arXiv:2610.31475v1 第 2 节第 4 页提出猜想 2。TrureTuring 固定提交中的 result 声明随后否证了这里登记的 Lean 命题。",
+      "motivation": "猜想 2 前的斐波那契多项式论证用到了二元域上平移一个单位的代换。作者询问能否用以二的幂为指数的稀疏和式刻画偶多项式的形式平移不变性。",
+      "statement": "设 $p\\in\\mathbb{F}_2[X]$。若形式多项式等式 $p(X+1)=p(X)$ 成立，则称 $p$ 为自共轭多项式。猜想 2 断言，偶多项式 $p$ 自共轭当且仅当存在表示\n$$p(X)=\\sum_{i=1}^{m}X^{2^{k_i}},$$\n其中当 $[X^0]p\\ne 0$ 时 $m$ 为奇数，当 $[X^0]p=0$ 时 $m$ 为偶数。\n\n原文未定义“偶多项式”，而且文字提到的常数项未出现在展示的求和式中。为涵盖这些理解，固定以下六种定义域条件 $D(p)$ 之一。\n\n- 非零系数对应的指数都是偶数。\n- $p$ 的自然次数为偶数。\n- 非零系数的个数为偶数。\n- $[X^0]p=0$。\n- $X\\mid p$。\n- $p(-X)=p(X)$。\n\n在固定的定义域条件下，问以下两个完整的等价命题中是否至少一个对每个满足 $D(p)$ 的多项式 $p$ 成立。\n\n- $p(X+1)=p(X)$ 当且仅当存在 $m,k_1,\\ldots,k_m$ 使得原文展示的表示式及 $m$ 的上述奇偶条件成立。\n- $p(X+1)=p(X)$ 当且仅当存在 $c\\in\\mathbb{F}_2$ 及 $m,k_1,\\ldots,k_m$ 使得 $p(X)=c+\\sum_{i=1}^{m}X^{2^{k_i}}$ 且 $m$ 满足同一奇偶条件。\n\n是否存在一种定义域条件，使得上述两个完整的等价命题中至少一个成立？",
+      "title": "Klostermeyer 关于自共轭偶多项式的猜想 2"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-082957-7011-KlostermeyerSelfConjugateEvenPolynomialConjecture2",
+  "review_scope": {
+    "boundary_cases": "The index types allow m and individual k values to be zero and permit repetitions. The sum over Fin 0 is empty. The natural degree of zero is zero, and the parity test uses the actual coefficient at zero.",
+    "correspondence": {
+      "conclusion": "For a fixed domain, each variant requires the complete iff for every eligible p. The outer existential chooses a domain for which at least one complete iff holds.",
+      "correspondence": "The frozen README and Lean file agree on the coefficient field, substitution, six domains, two parity implications, finite sums and quantifier nesting. Both decoded website statements preserve these details.",
+      "definitions": "Formal self-conjugacy is composition by X + 1. Support, natural degree, coefficient at zero, X-divisibility and reflection give the six explicitly recorded evenness conditions.",
+      "hypotheses": "The polynomial is over ZMod 2 and is restricted by one fixed domain reading. Representation witnesses have natural lengths and indices and the optional coefficient also lies in ZMod 2.",
+      "reviewer": "site-review-4cVH_QDwoD1_SEnDtDkSefAItFQhDrIjxRGsLwf4n-8",
+      "scope": "The six alternatives and the additive-coefficient variant are disclosed formalization choices. The paper leaves the intended meaning of even polynomial unspecified. The fixed claim concerns the stated alternatives.",
+      "source_statement": "Page 4 defines self-conjugacy before Theorem 9 and states Conjecture 2 immediately after its proof. It proposes an iff over GF(2) with a power-of-two sum and a two-branch parity rule."
+    },
+    "dependencies": "The frozen target imports Mathlib for the finite field, formal polynomials, composition, parity and sums. The separate Solution.lean fixes its TrureTuring revision and applies result after matching the six constructors.",
+    "domains": "The selected constructor gives the only domain condition besides formal membership in GF(2)[X]. The zero coefficient and divisibility readings coincide, and reflection holds throughout in characteristic two.",
+    "nonvacuity": "The zero polynomial belongs to all six domains and has the empty representation in both variants using c = 0 when applicable. Both complete equivalences still range over all eligible polynomials.",
+    "preparer": "site-publication-13f0bd55bffc311443b3da90ed9fc324cdd0016f",
+    "reviewer": "site-review-4cVH_QDwoD1_SEnDtDkSefAItFQhDrIjxRGsLwf4n-8",
+    "source_sha256": "8bb49bde6fc2b0544f3e7c0e8ffcd59d2da9ee0d2eaa1a90508c3d2cd241f9a9",
+    "target_digest": "1f2c23b7db2f08996a86eb1ba826a4b2c1a24e76727ecd8611d08ced67554275"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "William F. Klostermeyer"
+    ],
+    "locator": "Section 2, Conjecture 2, printed and PDF p. 4, immediately after the proof of Theorem 9. The definition of self-conjugacy precedes Theorem 9 on the same page.",
+    "path": "README.md",
+    "prior_credit": "Klostermeyer posed the conjecture in the cited version. The fixed TrureTuring theorem D5.S3.ArithUnits.SelfConjugateEvenPolynomialRefutation.result refutes every complete equivalence for the six named interpretations, including the version permitting an arbitrary additive constant. The unique intended meaning of “even polynomial” is unspecified in the source.",
+    "revision": "13f0bd55bffc311443b3da90ed9fc324cdd0016f",
+    "sha256": "8bb49bde6fc2b0544f3e7c0e8ffcd59d2da9ee0d2eaa1a90508c3d2cd241f9a9"
+  },
+  "source_digest": "8bb49bde6fc2b0544f3e7c0e8ffcd59d2da9ee0d2eaa1a90508c3d2cd241f9a9",
+  "sources": {
+    "README.md": {
+      "sha256": "8bb49bde6fc2b0544f3e7c0e8ffcd59d2da9ee0d2eaa1a90508c3d2cd241f9a9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial\n\nabbrev KlostermeyerF2 := ZMod 2\n\ninductive KlostermeyerEvenReading where\n  | exponents | degree | support | zeroConstant | divisibleByX | reflection\n\ndef KlostermeyerDomain (e : KlostermeyerEvenReading) (p : KlostermeyerF2[X]) : Prop :=\n  match e with\n  | .exponents => ∀ n ∈ p.support, Even n\n  | .degree => Even p.natDegree\n  | .support => Even p.support.card\n  | .zeroConstant => p.coeff 0 = 0\n  | .divisibleByX => (X : KlostermeyerF2[X]) ∣ p\n  | .reflection => p.comp (-X) = p\n\ndef KlostermeyerSourceParity (p : KlostermeyerF2[X]) (m : ℕ) : Prop :=\n  (p.coeff 0 ≠ 0 → Odd m) ∧ (p.coeff 0 = 0 → Even m)\n\ndef KlostermeyerDisplayedRepresentation (p : KlostermeyerF2[X]) : Prop :=\n  ∃ (m : ℕ) (k : Fin m → ℕ),\n    p = ∑ i : Fin m, (X : KlostermeyerF2[X]) ^ (2 ^ k i) ∧ KlostermeyerSourceParity p m\n\ndef KlostermeyerConstantRepresentation (p : KlostermeyerF2[X]) : Prop :=\n  ∃ (c : KlostermeyerF2) (m : ℕ) (k : Fin m → ℕ),\n    p = C c + ∑ i : Fin m, (X : KlostermeyerF2[X]) ^ (2 ^ k i) ∧\n      KlostermeyerSourceParity p m\n\ndef KlostermeyerPublishedIff (e : KlostermeyerEvenReading) : Prop :=\n  ∀ p : KlostermeyerF2[X], KlostermeyerDomain e p →\n    (p.comp (X + 1) = p ↔ KlostermeyerDisplayedRepresentation p)\n\ndef KlostermeyerOptionalConstantIff (e : KlostermeyerEvenReading) : Prop :=\n  ∀ p : KlostermeyerF2[X], KlostermeyerDomain e p →\n    (p.comp (X + 1) = p ↔ KlostermeyerConstantRepresentation p)\n\n/-- The complete conjecture across the stated readings and representation variants. -/\ndef wishpool_target_prop : Prop :=\n  ∃ e : KlostermeyerEvenReading, KlostermeyerPublishedIff e ∨ KlostermeyerOptionalConstantIff e\n",
+    "state": "preparing",
+    "target_digest": "1f2c23b7db2f08996a86eb1ba826a4b2c1a24e76727ecd8611d08ced67554275"
+  },
+  "target_id": "proposition"
+}
