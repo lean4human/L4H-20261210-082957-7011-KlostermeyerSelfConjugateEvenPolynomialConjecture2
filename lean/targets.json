@@ -24,6 +24,30 @@
           "value": "该猜想试图用稀疏幂次表示刻画特征二中的平移不变性，将零空间素数研究所用的多项式恒等式与平移一个单位后保持不变的多项式的代数结构联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The index types allow m and individual k values to be zero and permit repetitions. The sum over Fin 0 is empty. The natural degree of zero is zero, and the parity test uses the actual coefficient at zero.",
+        "correspondence": {
+          "conclusion": "For a fixed domain, each variant requires the complete iff for every eligible p. The outer existential chooses a domain for which at least one complete iff holds.",
+          "correspondence": "The frozen README and Lean file agree on the coefficient field, substitution, six domains, two parity implications, finite sums and quantifier nesting. Both decoded website statements preserve these details.",
+          "definitions": "Formal self-conjugacy is composition by X + 1. Support, natural degree, coefficient at zero, X-divisibility and reflection give the six explicitly recorded evenness conditions.",
+          "hypotheses": "The polynomial is over ZMod 2 and is restricted by one fixed domain reading. Representation witnesses have natural lengths and indices and the optional coefficient also lies in ZMod 2.",
+          "reviewer": "site-review-4cVH_QDwoD1_SEnDtDkSefAItFQhDrIjxRGsLwf4n-8",
+          "scope": "The six alternatives and the additive-coefficient variant are disclosed formalization choices. The paper leaves the intended meaning of even polynomial unspecified. The fixed claim concerns the stated alternatives.",
+          "source_statement": "Page 4 defines self-conjugacy before Theorem 9 and states Conjecture 2 immediately after its proof. It proposes an iff over GF(2) with a power-of-two sum and a two-branch parity rule."
+        },
+        "dependencies": "The frozen target imports Mathlib for the finite field, formal polynomials, composition, parity and sums. The separate Solution.lean fixes its TrureTuring revision and applies result after matching the six constructors.",
+        "domains": "The selected constructor gives the only domain condition besides formal membership in GF(2)[X]. The zero coefficient and divisibility readings coincide, and reflection holds throughout in characteristic two.",
+        "evidence": {
+          "audit_sha256": "4e58a5e08736db5d81341bb7133e9171996f9b963528ce6cd85fdc645d7acd81",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2ac4c75495adf8a70f1f3378e5c226e5aedba4bb7d3e3010b8fb7d93befa1b30"
+        },
+        "nonvacuity": "The zero polynomial belongs to all six domains and has the empty representation in both variants using c = 0 when applicable. Both complete equivalences still range over all eligible polynomials.",
+        "preparer": "site-publication-13f0bd55bffc311443b3da90ed9fc324cdd0016f",
+        "reviewer": "site-review-4cVH_QDwoD1_SEnDtDkSefAItFQhDrIjxRGsLwf4n-8",
+        "source_sha256": "8bb49bde6fc2b0544f3e7c0e8ffcd59d2da9ee0d2eaa1a90508c3d2cd241f9a9",
+        "target_digest": "1f2c23b7db2f08996a86eb1ba826a4b2c1a24e76727ecd8611d08ced67554275"
+      },
       "source": {
         "authors": [
           "William F. Klostermeyer"
@@ -34,7 +58,7 @@
         "revision": "13f0bd55bffc311443b3da90ed9fc324cdd0016f",
         "sha256": "8bb49bde6fc2b0544f3e7c0e8ffcd59d2da9ee0d2eaa1a90508c3d2cd241f9a9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1f2c23b7db2f08996a86eb1ba826a4b2c1a24e76727ecd8611d08ced67554275"
     }
   }
